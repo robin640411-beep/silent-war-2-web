@@ -13,6 +13,14 @@ interface MapBoardProps {
   onMoveToOpArea: (opId: string) => void;
 }
 
+const BASE_PANEL_Y: Record<string, { repairY: number; readyY: number }> = {
+  manila:       { repairY: 6.5,  readyY: 12.2 },
+  dutch_harbor: { repairY: 19.8, readyY: 25.5 },
+  fremantle:    { repairY: 33.0, readyY: 38.7 },
+  brisbane:     { repairY: 46.2, readyY: 51.9 },
+  pearl_harbor: { repairY: 59.5, readyY: 65.2 },
+};
+
 export const MapBoard: React.FC<MapBoardProps> = ({
   state,
   selectedSubId,
@@ -38,6 +46,119 @@ export const MapBoard: React.FC<MapBoardProps> = ({
           className="map-img"
           draggable={false}
         />
+
+        {/* === LIVE MAP TRACK MARKERS === */}
+        {/* 1. War Period Track (W1..W4) */}
+        <div
+          className="map-track-marker"
+          style={{ left: `${29.0 + (state.warPeriod - 1) * 2.55}%`, top: '7.1%' }}
+          title={`目前戰爭階段：WP${state.warPeriod}`}
+        >
+          WP{state.warPeriod}
+        </div>
+
+        {/* 2. Torpedo Level Track (-2..+2) */}
+        <div
+          className="map-track-marker cyan"
+          style={{ left: `${27.1 + (state.torpedoValue + 2) * 2.55}%`, top: '16.0%' }}
+          title={`目前魚雷修正值：${state.torpedoValue >= 0 ? `+${state.torpedoValue}` : state.torpedoValue}`}
+        >
+          🚀 {state.torpedoValue >= 0 ? `+${state.torpedoValue}` : state.torpedoValue}
+        </div>
+
+        {/* 3. Date Tracks: Month (1..12), Year (1941..1945), Week (1..4) */}
+        <div
+          className="map-track-marker"
+          style={{ left: `${39.7 + (state.month - 1) * 2.63}%`, top: '2.7%' }}
+        >
+          {state.month}月
+        </div>
+        <div
+          className="map-track-marker"
+          style={{ left: `${39.7 + Math.min(4, Math.max(0, state.year - 1941)) * 2.65}%`, top: '6.8%' }}
+        >
+          {state.year}
+        </div>
+        <div
+          className="map-track-marker"
+          style={{ left: `${60.7 + (state.week - 1) * 2.63}%`, top: '6.8%' }}
+        >
+          W{state.week}
+        </div>
+
+        {/* 4. Tonnage Sunk & Subs Lost Track (Far Left) */}
+        <div
+          className="map-track-marker"
+          style={{ left: '2.4%', top: `${42.6 - Math.min(9, Math.floor(state.tonnageSunk / 1000)) * 3.7}%` }}
+          title={`總擊沉噸位：${state.tonnageSunk.toLocaleString()},000 噸`}
+        >
+          {Math.floor(state.tonnageSunk / 1000)}M
+        </div>
+        <div
+          className="map-track-marker cyan"
+          style={{ left: '5.5%', top: `${42.6 - (Math.floor(state.tonnageSunk / 100) % 10) * 3.7}%` }}
+        >
+          {(Math.floor(state.tonnageSunk / 100) % 10) * 100}k
+        </div>
+        <div
+          className="map-track-marker red"
+          style={{ left: '11.4%', top: `${42.6 - Math.min(9, state.subsLost % 10) * 3.7}%` }}
+          title={`損失潛艇：${state.subsLost} 艘`}
+        >
+          💀{state.subsLost}
+        </div>
+
+        {/* 5. Submarine Base Display Panel Badges (Far Right) */}
+        {Object.entries(BASE_PANEL_Y).map(([baseId, pos]) => {
+          if (!state.activeBases[baseId]) return null;
+          const bSubs = state.subs.filter((s) => s.locationId === baseId && !['sunk', 'withdrawn', 'ctl'].includes(s.status));
+          const ready = bSubs.filter((s) => s.status === 'ready').length;
+          const pier = bSubs.filter((s) => s.status === 'pierside').length;
+          const broom = bSubs.filter((s) => s.status === 'broom').length;
+          const r3 = bSubs.filter((s) => s.status === 'repair3').length;
+          const r2 = bSubs.filter((s) => s.status === 'repair2').length;
+          const r1 = bSubs.filter((s) => s.status === 'repair1').length;
+          const hold = bSubs.filter((s) => s.status === 'hold').length;
+          return (
+            <React.Fragment key={`panel_${baseId}`}>
+              {ready > 0 && (
+                <button className="base-box-badge" style={{ left: '87.6%', top: `${pos.readyY}%` }} onClick={() => onSelectBase(baseId)}>
+                  待命 {ready}
+                </button>
+              )}
+              {pier > 0 && (
+                <button className="base-box-badge" style={{ left: '92.0%', top: `${pos.readyY}%` }} onClick={() => onSelectBase(baseId)}>
+                  碼頭 {pier}
+                </button>
+              )}
+              {broom > 0 && (
+                <button className="base-box-badge" style={{ left: '96.3%', top: `${pos.readyY}%` }} onClick={() => onSelectBase(baseId)}>
+                  整備 {broom}
+                </button>
+              )}
+              {hold > 0 && (
+                <button className="base-box-badge repair" style={{ left: '87.2%', top: `${pos.repairY}%` }} onClick={() => onSelectBase(baseId)}>
+                  排隊 {hold}
+                </button>
+              )}
+              {r3 > 0 && (
+                <button className="base-box-badge repair" style={{ left: '90.6%', top: `${pos.repairY}%` }} onClick={() => onSelectBase(baseId)}>
+                  修3:{r3}
+                </button>
+              )}
+              {r2 > 0 && (
+                <button className="base-box-badge repair" style={{ left: '93.5%', top: `${pos.repairY}%` }} onClick={() => onSelectBase(baseId)}>
+                  修2:{r2}
+                </button>
+              )}
+              {r1 > 0 && (
+                <button className="base-box-badge repair" style={{ left: '96.4%', top: `${pos.repairY}%` }} onClick={() => onSelectBase(baseId)}>
+                  修1:{r1}
+                </button>
+              )}
+            </React.Fragment>
+          );
+        })}
 
         {/* Active Bases */}
         {Object.values(BASES).map((base) => {

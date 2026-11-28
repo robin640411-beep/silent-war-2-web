@@ -44,7 +44,7 @@ export const FleetPanel: React.FC<FleetPanelProps> = ({
           <img
             src={sub.status === 'patrol' ? sub.imgFront : sub.imgBack}
             alt={sub.name}
-            className="counter-thumb"
+            className="counter-thumb sub-wide"
           />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>

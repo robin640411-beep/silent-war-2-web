@@ -70,7 +70,7 @@ export const CombatModal: React.FC<CombatModalProps> = ({
     <div className="combat-overlay">
       <div className="combat-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <img src={sub.imgFront} alt={sub.name} className="counter-thumb" style={{ width: 42, height: 42 }} />
+          <img src={sub.imgFront} alt={sub.name} className="counter-thumb sub-wide" />
           <div>
             <div style={{ fontWeight: 800, fontSize: 15, color: '#e2b04a' }}>
               ⚔️ {sub.name} — {area?.zhName}（第 {c.round} 輪）

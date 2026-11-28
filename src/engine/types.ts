@@ -124,6 +124,11 @@ export interface CombatEventStep {
   kind: 'hit_roll' | 'damage_roll' | 'counterattack';
   title: string;
   targetName?: string;
+  attackerImg?: string;
+  attackerLabel?: string;
+  defenderImg?: string;
+  defenderLabel?: string;
+  formula?: string[];
   rawDie: number;
   modifier: number;
   finalValue: number;

@@ -1030,6 +1030,23 @@ export function combatExecuteAttack(prevState: GameState): GameState {
       if (unit.isAircraft || unit.isCombatEvent) continue;
 
       const threshold = calcTargetHitThreshold(s, c, col, unit);
+      const weatherPen = w === 'typhoon1' || w === 'typhoon2' ? 2 : w === 'tropical_storm' ? 1 : 0;
+      const skipBonus = sub.skipper?.rating ?? 0;
+      const atkTotal = unit.allocatedAttack + skipBonus + s.torpedoValue - weatherPen;
+      const targetDef = unit.revealed ? unit.defense : 1;
+      const aswNow = calcRevealedAsw(s, c);
+      let tdcMod = unit.tdc ?? 0;
+      if (c.posture === 'aggressive') tdcMod -= 1;
+      if (c.posture === 'cautious') tdcMod += 1;
+      const adjPen = col !== c.subColumn ? 1 : 0;
+      const dmgPen = unit.damaged ? -1 : 0;
+      const defTotal = targetDef + aswNow + tdcMod + adjPen + dmgPen;
+      const hitFormula = [
+        `我方攻擊：分配 ${unit.allocatedAttack} + 魚雷(${s.torpedoValue >= 0 ? `+${s.torpedoValue}` : s.torpedoValue})${skipBonus ? ` + 艦長(+${skipBonus})` : ''}${weatherPen ? ` − 天候(${weatherPen})` : ''} = ${atkTotal}`,
+        `敵方防禦：船防 ${targetDef} + ASW(${aswNow}) + TDC(${tdcMod >= 0 ? `+${tdcMod}` : tdcMod})${adjPen ? ' + 跨欄(+1)' : ''}${dmgPen ? ' − 受創(1)' : ''} = ${defTotal}`,
+        `命中門檻：${atkTotal} − ${defTotal} = ${threshold}${threshold < 0 ? ' (<0 無法命中)' : `（擲骰 ≤ ${threshold} 即命中）`}`,
+      ];
+
       if (threshold < 0) {
         c.lastRoundLog.push(`❌ 攻擊 ${unit.name}：修正值 ${threshold} (<0)，無法命中！`);
         c.roundEvents.push({
@@ -1037,6 +1054,11 @@ export function combatExecuteAttack(prevState: GameState): GameState {
           kind: 'hit_roll',
           title: `🚀 魚雷發射 → ${unit.name}`,
           targetName: unit.name,
+          attackerImg: sub.imgFront,
+          attackerLabel: sub.name,
+          defenderImg: unit.imgFront,
+          defenderLabel: unit.name,
+          formula: hitFormula,
           rawDie: 9,
           modifier: 0,
           finalValue: 9,
@@ -1057,6 +1079,11 @@ export function combatExecuteAttack(prevState: GameState): GameState {
           kind: 'hit_roll',
           title: `🚀 命中檢定 → ${unit.name}`,
           targetName: unit.name,
+          attackerImg: sub.imgFront,
+          attackerLabel: sub.name,
+          defenderImg: unit.imgFront,
+          defenderLabel: unit.name,
+          formula: hitFormula,
           rawDie: rawHitDie,
           modifier: drm,
           finalValue: hitRoll,
@@ -1068,6 +1095,9 @@ export function combatExecuteAttack(prevState: GameState): GameState {
         // Hit! Roll on Attack Results Table
         const rawDmgDie = d10();
         const dmgRoll = rawDmgDie + s.torpedoValue;
+        const dmgFormula = [
+          `損傷檢定：d10(${rawDmgDie}) + 魚雷(${s.torpedoValue >= 0 ? `+${s.torpedoValue}` : s.torpedoValue}) = ${dmgRoll}（目標 ${unit.tonnage}t）`,
+        ];
         let res = resolveAttackResultsTable(unit.tonnage, dmgRoll);
         if (res === 'damaged' && (unit.damaged || isTyphoon)) {
           res = 'sunk';
@@ -1092,6 +1122,11 @@ export function combatExecuteAttack(prevState: GameState): GameState {
             kind: 'damage_roll',
             title: `💥 損傷檢定 → ${unit.name} (${unit.tonnage}t)`,
             targetName: unit.name,
+            attackerImg: sub.imgFront,
+            attackerLabel: sub.name,
+            defenderImg: unit.imgFront,
+            defenderLabel: unit.name,
+            formula: dmgFormula,
             rawDie: rawDmgDie,
             modifier: s.torpedoValue,
             finalValue: dmgRoll,
@@ -1106,6 +1141,11 @@ export function combatExecuteAttack(prevState: GameState): GameState {
             kind: 'damage_roll',
             title: `🔥 損傷檢定 → ${unit.name} (${unit.tonnage}t)`,
             targetName: unit.name,
+            attackerImg: sub.imgFront,
+            attackerLabel: sub.name,
+            defenderImg: unit.imgFront,
+            defenderLabel: unit.name,
+            formula: dmgFormula,
             rawDie: rawDmgDie,
             modifier: s.torpedoValue,
             finalValue: dmgRoll,
@@ -1119,6 +1159,11 @@ export function combatExecuteAttack(prevState: GameState): GameState {
             kind: 'damage_roll',
             title: `💨 損傷檢定 → ${unit.name} (${unit.tonnage}t)`,
             targetName: unit.name,
+            attackerImg: sub.imgFront,
+            attackerLabel: sub.name,
+            defenderImg: unit.imgFront,
+            defenderLabel: unit.name,
+            formula: dmgFormula,
             rawDie: rawDmgDie,
             modifier: s.torpedoValue,
             finalValue: dmgRoll,
@@ -1133,6 +1178,11 @@ export function combatExecuteAttack(prevState: GameState): GameState {
           kind: 'hit_roll',
           title: `🌊 命中檢定 → ${unit.name}`,
           targetName: unit.name,
+          attackerImg: sub.imgFront,
+          attackerLabel: sub.name,
+          defenderImg: unit.imgFront,
+          defenderLabel: unit.name,
+          formula: hitFormula,
           rawDie: rawHitDie,
           modifier: drm,
           finalValue: hitRoll,
@@ -1193,10 +1243,20 @@ export function combatExecuteAttack(prevState: GameState): GameState {
       c.lastRoundLog.push(`💀 日軍反潛反擊 (差值 ${diff}，d10=${rawCaDie}→${caRoll})：潛艇遭擊沉！`);
       addLog(s, 'danger', `💀 ${sub.name} 在反潛反擊中遭擊沉！`);
     }
+    const escortUnit = c.columns.flat().find((u) => !u.sunk && u.revealed && u.asw > 0);
+    const caFormula = [
+      `日軍反潛：已揭露 ASW(${revealedAsw}) + 海域紅格(${redBoxes}) + 戰爭階段(${WAR_PERIOD_ASW[s.warPeriod]}) = ${jpVal}`,
+      `潛艇防禦：船防 ${sub.defense}${sub.skipper ? ` + 艦長(+${sub.skipper.rating})` : ''}${area.shallow ? ' − 淺水(1)' : ''} = ${subVal} → 反擊差值 = ${diff}`,
+    ];
     c.roundEvents.push({
       id: evId++,
       kind: 'counterattack',
       title: `💣 日軍反潛反擊 (差值 ${diff})`,
+      attackerImg: escortUnit?.imgFront ?? 'assets/counters/ships/dd_RisingSun_front.png',
+      attackerLabel: escortUnit?.name ?? '日軍反潛護航',
+      defenderImg: sub.imgFront,
+      defenderLabel: sub.name,
+      formula: caFormula,
       rawDie: rawCaDie,
       modifier: caDrm,
       finalValue: caRoll,

@@ -186,23 +186,52 @@ export const CombatModal: React.FC<CombatModalProps> = ({
             <div className="dice-event-list">
               {c.roundEvents.slice(0, visibleEvents).map((ev) => (
                 <div key={ev.id} className={`dice-event-card ${ev.outcome}`}>
-                  <div className="d10-badge">
-                    <span className="d10-label">d10</span>
-                    <span className="d10-num">{ev.rawDie}</span>
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                      <span style={{ fontWeight: 800, fontSize: 13 }}>{ev.title}</span>
-                      <span className="stat-pill cyan" style={{ padding: '2px 6px', fontSize: 11 }}>
-                        擲骰 {ev.rawDie}
-                        {ev.modifier !== 0 ? ` ${ev.modifier > 0 ? `+${ev.modifier}` : ev.modifier}` : ''}
-                        {' = '}
-                        <strong>{ev.finalValue}</strong>
-                        {ev.targetNeeded ? ` (需 ${ev.targetNeeded})` : ''}
-                      </span>
+                  {ev.attackerImg && ev.defenderImg && (
+                    <div className="duel-strip">
+                      <div className="duel-unit">
+                        <img src={ev.attackerImg} alt={ev.attackerLabel ?? 'Attacker'} />
+                        <span>{ev.attackerLabel}</span>
+                      </div>
+                      <div className="duel-arrow">
+                        <div className={`duel-arrow-line ${ev.kind === 'counterattack' ? 'counter' : ''}`} />
+                        <span className="duel-projectile">
+                          {ev.kind === 'counterattack' ? '💣' : ev.outcome === 'sunk' ? '💥' : '🚀'}
+                        </span>
+                      </div>
+                      <div className="duel-unit" style={{ justifyContent: 'flex-end' }}>
+                        <span>{ev.defenderLabel}</span>
+                        <img src={ev.defenderImg} alt={ev.defenderLabel ?? 'Defender'} />
+                      </div>
                     </div>
-                    <div style={{ fontSize: 12, color: '#e2e8f0', marginTop: 3 }}>{ev.detail}</div>
+                  )}
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <div className="d10-badge">
+                      <span className="d10-label">d10</span>
+                      <span className="d10-num">{ev.rawDie}</span>
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                        <span style={{ fontWeight: 800, fontSize: 13 }}>{ev.title}</span>
+                        <span className="stat-pill cyan" style={{ padding: '2px 6px', fontSize: 11 }}>
+                          擲骰 {ev.rawDie}
+                          {ev.modifier !== 0 ? ` ${ev.modifier > 0 ? `+${ev.modifier}` : ev.modifier}` : ''}
+                          {' = '}
+                          <strong>{ev.finalValue}</strong>
+                          {ev.targetNeeded ? ` (需 ${ev.targetNeeded})` : ''}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: 12, color: '#e2e8f0', marginTop: 3 }}>{ev.detail}</div>
+                    </div>
                   </div>
+
+                  {ev.formula && ev.formula.length > 0 && (
+                    <div className="formula-box">
+                      {ev.formula.map((line, i) => (
+                        <div key={i}>{line}</div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

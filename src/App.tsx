@@ -20,8 +20,9 @@ import { MONTH_NAMES_ZH } from './engine/tables';
 import { GameState } from './engine/types';
 import { CombatModal } from './components/CombatModal';
 import { FleetPanel } from './components/FleetPanel';
+import { HelpModal } from './components/HelpModal';
 import { MapBoard } from './components/MapBoard';
-import { Anchor, Compass, FastForward, Map as MapIcon, RotateCcw, ScrollText } from 'lucide-react';
+import { Anchor, BookOpen, Compass, FastForward, Map as MapIcon, RotateCcw, ScrollText } from 'lucide-react';
 
 const SAVE_KEY = 'silent_war_2_save_v1';
 
@@ -39,6 +40,7 @@ export default function App() {
   const [filterLocId, setFilterLocId] = useState<string | null>(null);
   const [sideTab, setSideTab] = useState<'fleet' | 'log'>('fleet');
   const [mobileTab, setMobileTab] = useState<'map' | 'fleet' | 'log'>('map');
+  const [showHelp, setShowHelp] = useState(false);
 
   useEffect(() => {
     if (state) {
@@ -68,14 +70,23 @@ export default function App() {
           <p style={{ color: '#94a3b8', fontSize: 14, lineHeight: 1.6 }}>
             太平洋潛艇戰單人全自動網頁版。所有戰爭事件、ULTRA 情報、天候、整備維修、War Mix 抽艦、命中與反潛反擊結算皆由系統自動完成，您只需專注於指揮艦隊部署與魚雷攻擊決策！
           </p>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap', marginTop: 12 }}>
+            <span className="stat-pill cyan">1️⃣ 基地潛艇 → 出航部署</span>
+            <span className="stat-pill gold">2️⃣ 海上潛艇 → 搜索戰鬥</span>
+            <span className="stat-pill green">3️⃣ 結束回合 → 系統全自動結算</span>
+            <button className="btn-secondary" onClick={() => setShowHelp(true)}>
+              <BookOpen size={14} /> 完整新手說明
+            </button>
+          </div>
         </div>
 
         <div className="scenario-grid">
-          {SCENARIOS.map((sc) => (
+          {SCENARIOS.map((sc, idx) => (
             <div key={sc.id} className="scenario-card">
               <div>
-                <div style={{ fontSize: 16, fontWeight: 800, color: '#e2b04a', marginBottom: 6 }}>
-                  {sc.zhName}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                  <span style={{ fontSize: 16, fontWeight: 800, color: '#e2b04a' }}>{sc.zhName}</span>
+                  {idx === 0 && <span className="stat-pill green" style={{ fontSize: 10 }}>⭐ 新手推薦</span>}
                 </div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.55 }}>
                   {sc.description}
@@ -97,6 +108,7 @@ export default function App() {
             </div>
           ))}
         </div>
+        {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
       </div>
     );
   }
@@ -157,34 +169,89 @@ export default function App() {
             <FastForward size={14} />
             結束回合 {pendingActionCount > 0 ? `(${pendingActionCount}待命)` : ''}
           </button>
+          <button className="btn-secondary" onClick={() => setShowHelp(true)} title="新手教學與規則說明" style={{ padding: '7px 10px' }}>
+            <BookOpen size={14} /> 說明
+          </button>
           <button className="btn-secondary" onClick={handleResetGame} title="返回劇本選單" style={{ padding: '7px 9px' }}>
             <RotateCcw size={14} />
           </button>
         </div>
       </header>
 
-      {/* Selected Sub Banner */}
-      {selectedSubId && (
+      {/* Smart Next-Step Guide Banner */}
+      {selectedSubId ? (
         <div
           style={{
             background: 'rgba(16, 185, 129, 0.18)',
             borderBottom: '1px solid rgba(52, 211, 153, 0.5)',
-            padding: '6px 12px',
+            padding: '7px 12px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             fontSize: 13,
             fontWeight: 700,
             color: '#a7f3d0',
+            gap: 8,
           }}
         >
           <span>
-            📍 已選取 {state.subs.find((s) => s.id === selectedSubId)?.name} — 請點擊地圖上「綠色發光海域」進行部署或機動
+            📍 已選取 {state.subs.find((s) => s.id === selectedSubId)?.name} — 請點擊地圖上「綠色發光海域」完成部署或機動
           </span>
           <button className="btn-secondary" style={{ padding: '3px 8px', fontSize: 12 }} onClick={() => setSelectedSubId(null)}>
             取消
           </button>
         </div>
+      ) : (
+        (() => {
+          const patrolCount = state.subs.filter((s) => s.status === 'patrol').length;
+          const readyCount = state.subs.filter((s) => s.status === 'ready').length;
+          return (
+            <div
+              style={{
+                background: 'rgba(34, 211, 238, 0.1)',
+                borderBottom: '1px solid rgba(34, 211, 238, 0.3)',
+                padding: '6px 12px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                fontSize: 12,
+                color: '#e0f2fe',
+                gap: 8,
+                flexWrap: 'wrap',
+              }}
+            >
+              <span>
+                {patrolCount > 0
+                  ? `💡 下一步：有 ${patrolCount} 艘潛艇在海上巡邏，點擊「🎯 搜索接觸」尋找日軍船團！`
+                  : readyCount > 0
+                    ? `💡 下一步：有 ${readyCount} 艘潛艇在基地待命，點擊「🚢 出航部署」派往太平洋海域！`
+                    : '✅ 本回合所有潛艇已行動完畢！請點擊「結束回合」自動結算並進入下一週。'}
+              </span>
+              {patrolCount > 0 || readyCount > 0 ? (
+                <button
+                  className="btn-cyan"
+                  style={{ padding: '3px 9px', fontSize: 11 }}
+                  onClick={() => {
+                    setFilterLocId(null);
+                    setSideTab('fleet');
+                    setMobileTab('fleet');
+                  }}
+                >
+                  前往艦隊操作 →
+                </button>
+              ) : (
+                <button
+                  className="btn-primary"
+                  style={{ padding: '3px 9px', fontSize: 11 }}
+                  onClick={handleEndTurn}
+                  disabled={Boolean(state.combat || state.gameOver)}
+                >
+                  立即結束回合 →
+                </button>
+              )}
+            </div>
+          );
+        })()
       )}
 
       {/* Main Split Body */}
@@ -313,6 +380,9 @@ export default function App() {
           onWithdraw={() => setState((prev) => (prev ? combatWithdraw(prev) : prev))}
         />
       )}
+
+      {/* Help Modal */}
+      {showHelp && <HelpModal onClose={() => setShowHelp(false)} />}
 
       {/* Game Over Modal */}
       {state.gameOver && (

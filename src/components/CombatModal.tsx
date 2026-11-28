@@ -89,6 +89,14 @@ export const CombatModal: React.FC<CombatModalProps> = ({
               <div key={i}>{line}</div>
             ))}
           </div>
+          <div style={{ marginTop: 6, paddingTop: 6, borderTop: '1px solid rgba(34, 211, 238, 0.2)', fontSize: 11, color: '#fef08a' }}>
+            💡 {c.step === 'place_sub' && '新手提示：潛艇只能攻擊「同欄」與「相鄰欄」的敵艦，選 B 或 C 欄通常可涵蓋最多目標！'}
+            {c.step === 'choose_posture' && '新手提示：初次遊玩建議選「標準」；想衝擊沉率選「激進」；敵艦護航強想保命選「謹慎」。'}
+            {c.step === 'reveal_ships' && '新手提示：點擊有亮青色邊框的敵艦卡片即可翻開。商船旗多為好打的商船，軍艦旗可能是護航驅逐艦或主力艦。'}
+            {c.step === 'place_tdc' && '新手提示：點擊目標艦放上 TDC 射控標記。TDC 數值越負越準（-3 最佳，+3 最差）！'}
+            {c.step === 'allocate_attack' && '新手提示：按 + / - 分配攻擊點數，右側會自動算出「命中 %」。把點數集中到 TDC 負值且防禦低的商船最容易擊沉！'}
+            {c.step === 'reattack_choice' && '新手提示：再次攻擊會讓所有 TDC 自動獲得 -1 優勢（更易命中），但日軍反潛反擊也會 +1 更危險。'}
+          </div>
         </div>
 
         {/* Posture buttons */}

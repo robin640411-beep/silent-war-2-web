@@ -110,6 +110,24 @@ export const MapBoard: React.FC<MapBoardProps> = ({
         })}
       </div>
 
+      {/* Floating Legend */}
+      <div
+        style={{
+          position: 'fixed',
+          bottom: 72,
+          left: 12,
+          display: 'flex',
+          gap: 6,
+          flexWrap: 'wrap',
+          zIndex: 18,
+          pointerEvents: 'none',
+        }}
+      >
+        <span className="stat-pill gold" style={{ background: 'rgba(6,16,27,0.88)', fontSize: 11 }}>⚓ 基地</span>
+        <span className="stat-pill green" style={{ background: 'rgba(6,16,27,0.88)', fontSize: 11 }}>🟢 可部署海域</span>
+        <span className="stat-pill cyan" style={{ background: 'rgba(6,16,27,0.88)', fontSize: 11 }}>📡 ULTRA 高機率</span>
+      </div>
+
       {/* Floating Zoom Controls */}
       <div className="map-controls">
         <button className="btn-secondary" onClick={() => setZoom((z) => Math.min(2.2, +(z + 0.25).toFixed(2)))} aria-label="Zoom in">

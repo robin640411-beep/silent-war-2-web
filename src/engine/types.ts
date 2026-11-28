@@ -119,6 +119,19 @@ export type CombatStep =
   | 'results'
   | 'reattack_choice';
 
+export interface CombatEventStep {
+  id: number;
+  kind: 'hit_roll' | 'damage_roll' | 'counterattack';
+  title: string;
+  targetName?: string;
+  rawDie: number;
+  modifier: number;
+  finalValue: number;
+  targetNeeded?: string;
+  outcome: 'hit' | 'miss' | 'sunk' | 'damaged' | 'dud' | 'safe' | 'spotted' | 'rtb' | 'sub_damaged' | 'sub_sunk';
+  detail: string;
+}
+
 export interface CombatState {
   subId: string;
   opAreaId: string;
@@ -143,6 +156,7 @@ export interface CombatState {
   totalCombatShipsSunk: number;
   totalCombatTonnageSunk: number;
   lastRoundLog: string[];
+  roundEvents: CombatEventStep[];
   hadAggressivePosture: boolean;
   canReattack: boolean;
   attackHalved: boolean;

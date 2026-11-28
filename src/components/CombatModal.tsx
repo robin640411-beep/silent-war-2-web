@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   calcRevealedAsw,
   calcTargetHitThreshold,
@@ -34,7 +34,30 @@ export const CombatModal: React.FC<CombatModalProps> = ({
   onWithdraw,
 }) => {
   const c = state.combat;
+  const [visibleEvents, setVisibleEvents] = useState(0);
+
+  useEffect(() => {
+    if (!c || c.step !== 'reattack_choice' || c.roundEvents.length === 0) {
+      setVisibleEvents(0);
+      return;
+    }
+    setVisibleEvents(1);
+    const total = c.roundEvents.length;
+    if (total <= 1) return;
+    const timer = window.setInterval(() => {
+      setVisibleEvents((prev) => {
+        if (prev >= total) {
+          window.clearInterval(timer);
+          return total;
+        }
+        return prev + 1;
+      });
+    }, 750);
+    return () => window.clearInterval(timer);
+  }, [c?.step, c?.round, c?.roundEvents.length]);
+
   if (!c) return null;
+  const isAnimating = c.step === 'reattack_choice' && visibleEvents < c.roundEvents.length;
   const sub = state.subs.find((s) => s.id === c.subId)!;
   const area = OP_AREAS[c.opAreaId];
   const eligibleCols = getEligibleCols(c.subColumn);
@@ -133,8 +156,61 @@ export const CombatModal: React.FC<CombatModalProps> = ({
           </div>
         )}
 
+        {/* Combat Animation & Dice Roll Stage */}
+        {c.step === 'reattack_choice' && c.roundEvents.length > 0 && (
+          <div className="combat-stage">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <div style={{ fontWeight: 800, fontSize: 14, color: '#e2b04a' }}>
+                🎲 本輪戰鬥過程與擲骰結果 ({Math.min(visibleEvents, c.roundEvents.length)} / {c.roundEvents.length})
+              </div>
+              {isAnimating && (
+                <button
+                  className="btn-secondary"
+                  style={{ padding: '4px 10px', fontSize: 11 }}
+                  onClick={() => setVisibleEvents(c.roundEvents.length)}
+                >
+                  跳過動畫 ⏭️
+                </button>
+              )}
+            </div>
+
+            {isAnimating && (
+              <div className="torpedo-track">
+                <div className="torpedo-runner" />
+                <span style={{ fontSize: 11, fontWeight: 700, color: '#22d3ee', position: 'relative', zIndex: 2 }}>
+                  🚀 魚雷航行與戰鬥結算進行中...
+                </span>
+              </div>
+            )}
+
+            <div className="dice-event-list">
+              {c.roundEvents.slice(0, visibleEvents).map((ev) => (
+                <div key={ev.id} className={`dice-event-card ${ev.outcome}`}>
+                  <div className="d10-badge">
+                    <span className="d10-label">d10</span>
+                    <span className="d10-num">{ev.rawDie}</span>
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                      <span style={{ fontWeight: 800, fontSize: 13 }}>{ev.title}</span>
+                      <span className="stat-pill cyan" style={{ padding: '2px 6px', fontSize: 11 }}>
+                        擲骰 {ev.rawDie}
+                        {ev.modifier !== 0 ? ` ${ev.modifier > 0 ? `+${ev.modifier}` : ev.modifier}` : ''}
+                        {' = '}
+                        <strong>{ev.finalValue}</strong>
+                        {ev.targetNeeded ? ` (需 ${ev.targetNeeded})` : ''}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: 12, color: '#e2e8f0', marginTop: 3 }}>{ev.detail}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Re-attack / Withdraw */}
-        {c.step === 'reattack_choice' && (
+        {c.step === 'reattack_choice' && !isAnimating && (
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
             {c.canReattack &&
               eligibleCols.map((colIdx) => (

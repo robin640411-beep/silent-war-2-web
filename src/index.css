@@ -452,6 +452,136 @@ button:disabled {
   border-color: var(--accent-gold);
 }
 
+/* Combat Dice & Animation Stage */
+.combat-stage {
+  background: linear-gradient(135deg, rgba(12, 31, 54, 0.96), rgba(7, 19, 31, 0.98));
+  border: 1.5px solid rgba(226, 176, 74, 0.5);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.torpedo-track {
+  position: relative;
+  height: 28px;
+  background: rgba(6, 16, 27, 0.8);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.torpedo-runner {
+  position: absolute;
+  left: -30%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #22d3ee, #ffffff);
+  box-shadow: 0 0 10px #22d3ee;
+  animation: torpedo-shoot 0.85s ease-out infinite;
+}
+
+@keyframes torpedo-shoot {
+  0% { left: -30%; opacity: 0.4; }
+  80% { opacity: 1; }
+  100% { left: 105%; opacity: 0; }
+}
+
+.dice-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dice-event-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(18, 38, 63, 0.9);
+  border: 1px solid var(--border);
+  animation: card-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dice-event-card.sunk {
+  border-color: rgba(248, 113, 113, 0.85);
+  background: rgba(127, 29, 29, 0.38);
+  animation: card-pop 0.35s ease, impact-shake 0.4s ease;
+}
+
+.dice-event-card.hit,
+.dice-event-card.damaged {
+  border-color: rgba(251, 146, 60, 0.8);
+  background: rgba(124, 45, 18, 0.32);
+}
+
+.dice-event-card.sub_damaged,
+.dice-event-card.sub_sunk {
+  border-color: rgba(239, 68, 68, 0.95);
+  background: rgba(153, 27, 27, 0.48);
+  animation: card-pop 0.35s ease, impact-shake 0.45s ease;
+}
+
+.dice-event-card.safe {
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.d10-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #1e3a5f, #0c1b2e);
+  border: 2px solid var(--accent-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  animation: die-roll-spin 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.d10-badge .d10-label {
+  font-size: 9px;
+  color: #8aa4c2;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.d10-badge .d10-num {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fef08a;
+  line-height: 1.1;
+}
+
+@keyframes die-roll-spin {
+  0% { transform: rotate(-220deg) scale(0.5); opacity: 0; }
+  65% { transform: rotate(14deg) scale(1.12); opacity: 1; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes card-pop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes impact-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
 /* Responsive mobile overrides */
 @media (max-width: 860px) {
   .side-pane {

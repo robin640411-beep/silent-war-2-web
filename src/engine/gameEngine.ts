@@ -20,6 +20,7 @@ import {
 import {
   ActivityLevel,
   AttackPosture,
+  CombatEventStep,
   CombatState,
   GameState,
   LogEntry,
@@ -645,6 +646,7 @@ export function startSearchAndContact(prevState: GameState, subId: string): Game
             totalCombatShipsSunk: 0,
             totalCombatTonnageSunk: 0,
             lastRoundLog: [`發現獨行艦：${lonerUnits[0].name}，請選擇攻擊姿態。`],
+            roundEvents: [],
             hadAggressivePosture: false,
             canReattack: true,
             attackHalved: false,
@@ -707,6 +709,7 @@ export function startSearchAndContact(prevState: GameState, subId: string): Game
     totalCombatShipsSunk: 0,
     totalCombatTonnageSunk: 0,
     lastRoundLog: [`在${area.zhName}發現 ${contactLabel}（共 ${totalShips} 個目標）。請選擇潛艇接敵欄位 (A–D)。`],
+    roundEvents: [],
     hadAggressivePosture: false,
     canReattack: true,
     attackHalved: false,
@@ -1011,8 +1014,10 @@ export function combatExecuteAttack(prevState: GameState): GameState {
   const isTyphoon = w === 'typhoon1' || w === 'typhoon2';
 
   c.lastRoundLog = [];
+  c.roundEvents = [];
   c.roundShipsSunk = 0;
   c.roundTonnageSunk = 0;
+  let evId = 1;
 
   let anyAttackMade = false;
 
@@ -1027,15 +1032,42 @@ export function combatExecuteAttack(prevState: GameState): GameState {
       const threshold = calcTargetHitThreshold(s, c, col, unit);
       if (threshold < 0) {
         c.lastRoundLog.push(`❌ 攻擊 ${unit.name}：修正值 ${threshold} (<0)，無法命中！`);
+        c.roundEvents.push({
+          id: evId++,
+          kind: 'hit_roll',
+          title: `🚀 魚雷發射 → ${unit.name}`,
+          targetName: unit.name,
+          rawDie: 9,
+          modifier: 0,
+          finalValue: 9,
+          targetNeeded: `≤ ${threshold} (無法命中)`,
+          outcome: 'miss',
+          detail: `攻擊修正值 ${threshold} 低於 0，魚雷無法命中目標。`,
+        });
         continue;
       }
 
       let drm = 0;
       if (c.posture === 'aggressive') drm -= 1;
-      const hitRoll = d10() + drm;
+      const rawHitDie = d10();
+      const hitRoll = rawHitDie + drm;
       if (hitRoll <= threshold) {
+        c.roundEvents.push({
+          id: evId++,
+          kind: 'hit_roll',
+          title: `🚀 命中檢定 → ${unit.name}`,
+          targetName: unit.name,
+          rawDie: rawHitDie,
+          modifier: drm,
+          finalValue: hitRoll,
+          targetNeeded: `≤ ${threshold}`,
+          outcome: 'hit',
+          detail: `魚雷命中！擲出 d10=${rawHitDie}${drm !== 0 ? ` (${drm})` : ''} = ${hitRoll} ≤ ${threshold}`,
+        });
+
         // Hit! Roll on Attack Results Table
-        const dmgRoll = d10() + s.torpedoValue;
+        const rawDmgDie = d10();
+        const dmgRoll = rawDmgDie + s.torpedoValue;
         let res = resolveAttackResultsTable(unit.tonnage, dmgRoll);
         if (res === 'damaged' && (unit.damaged || isTyphoon)) {
           res = 'sunk';
@@ -1053,16 +1085,61 @@ export function combatExecuteAttack(prevState: GameState): GameState {
           if (unit.isNamed && !s.sunkNamedIds.includes(unit.templateId)) {
             s.sunkNamedIds.push(unit.templateId);
           }
-          c.lastRoundLog.push(`💥 擊沉 ${unit.name} (${unit.tonnage},000t)！(命中 d10=${hitRoll}≤${threshold}，損傷=${dmgRoll})`);
+          c.lastRoundLog.push(`💥 擊沉 ${unit.name} (${unit.tonnage},000t)！(命中 d10=${rawHitDie}→${hitRoll}≤${threshold}，損傷 d10=${rawDmgDie}→${dmgRoll})`);
           addLog(s, 'sink', `💥 ${sub.name} 擊沉 ${unit.name} (${unit.tonnage},000 噸)！`);
+          c.roundEvents.push({
+            id: evId++,
+            kind: 'damage_roll',
+            title: `💥 損傷檢定 → ${unit.name} (${unit.tonnage}t)`,
+            targetName: unit.name,
+            rawDie: rawDmgDie,
+            modifier: s.torpedoValue,
+            finalValue: dmgRoll,
+            outcome: 'sunk',
+            detail: `目標劇烈爆炸沉沒！擊沉 ${unit.tonnage},000 噸！`,
+          });
         } else if (res === 'damaged') {
           unit.damaged = true;
-          c.lastRoundLog.push(`🔥 重創 ${unit.name}！(命中 d10=${hitRoll}≤${threshold}，損傷=${dmgRoll})`);
+          c.lastRoundLog.push(`🔥 重創 ${unit.name}！(命中 d10=${rawHitDie}→${hitRoll}≤${threshold}，損傷 d10=${rawDmgDie}→${dmgRoll})`);
+          c.roundEvents.push({
+            id: evId++,
+            kind: 'damage_roll',
+            title: `🔥 損傷檢定 → ${unit.name} (${unit.tonnage}t)`,
+            targetName: unit.name,
+            rawDie: rawDmgDie,
+            modifier: s.torpedoValue,
+            finalValue: dmgRoll,
+            outcome: 'damaged',
+            detail: `魚雷引爆！目標重創起火（防禦 -1、反潛歸零）。`,
+          });
         } else {
-          c.lastRoundLog.push(`💨 魚雷命中 ${unit.name} 但未爆 (啞彈)！(損傷=${dmgRoll})`);
+          c.lastRoundLog.push(`💨 魚雷命中 ${unit.name} 但未爆 (啞彈)！(損傷 d10=${rawDmgDie}→${dmgRoll})`);
+          c.roundEvents.push({
+            id: evId++,
+            kind: 'damage_roll',
+            title: `💨 損傷檢定 → ${unit.name} (${unit.tonnage}t)`,
+            targetName: unit.name,
+            rawDie: rawDmgDie,
+            modifier: s.torpedoValue,
+            finalValue: dmgRoll,
+            outcome: 'dud',
+            detail: `魚雷命中船體但引信失效（啞彈），未造成損傷！`,
+          });
         }
       } else {
-        c.lastRoundLog.push(`🌊 攻擊 ${unit.name} 未命中 (d10=${hitRoll} > ${threshold})。`);
+        c.lastRoundLog.push(`🌊 攻擊 ${unit.name} 未命中 (d10=${rawHitDie}→${hitRoll} > ${threshold})。`);
+        c.roundEvents.push({
+          id: evId++,
+          kind: 'hit_roll',
+          title: `🌊 命中檢定 → ${unit.name}`,
+          targetName: unit.name,
+          rawDie: rawHitDie,
+          modifier: drm,
+          finalValue: hitRoll,
+          targetNeeded: `≤ ${threshold}`,
+          outcome: 'miss',
+          detail: `魚雷擦身而過！擲出 d10=${rawHitDie}${drm !== 0 ? ` (${drm})` : ''} = ${hitRoll} > ${threshold}`,
+        });
       }
       unit.allocatedAttack = 0;
     }
@@ -1081,27 +1158,51 @@ export function combatExecuteAttack(prevState: GameState): GameState {
     if (c.posture === 'cautious') caDrm -= 1;
     if (c.posture === 'aggressive') caDrm += 1;
 
-    const caRoll = d10() + caDrm;
+    const rawCaDie = d10();
+    const caRoll = rawCaDie + caDrm;
     const caRes = resolveCounterattackTable(diff, caRoll);
+    const caOutcomeMap: Record<string, CombatEventStep['outcome']> = {
+      none: 'safe',
+      spotted: 'spotted',
+      rtb: 'rtb',
+      damaged_rtb: 'sub_damaged',
+      sunk: 'sub_sunk',
+    };
+    let caDetail = '';
     if (caRes === 'none') {
-      c.lastRoundLog.push(`🛡️ 日軍反潛反擊 (差值 ${diff}，d10=${caRoll})：無效，潛艇安全躲避！`);
+      caDetail = `日軍投下深水炸彈，我艦成功規避！`;
+      c.lastRoundLog.push(`🛡️ 日軍反潛反擊 (差值 ${diff}，d10=${rawCaDie}→${caRoll})：無效，潛艇安全躲避！`);
     } else if (caRes === 'spotted') {
       sub.spotted = true;
-      c.lastRoundLog.push(`👁️ 日軍反潛反擊 (差值 ${diff}，d10=${caRoll})：潛艇被發現 (Spotted)！`);
+      caDetail = `敵艦聲納鎖定我方位置，潛艇進入「被發現 (Spotted)」狀態！`;
+      c.lastRoundLog.push(`👁️ 日軍反潛反擊 (差值 ${diff}，d10=${rawCaDie}→${caRoll})：潛艇被發現 (Spotted)！`);
     } else if (caRes === 'rtb') {
       sub.spotted = true;
       sub.rtb = 'involuntary';
-      c.lastRoundLog.push(`↩️ 日軍反潛反擊 (差值 ${diff}，d10=${caRoll})：深水炸彈壓制，強制返航！`);
+      caDetail = `深水炸彈密集壓制，潛艇被迫脫離戰場並強制返航！`;
+      c.lastRoundLog.push(`↩️ 日軍反潛反擊 (差值 ${diff}，d10=${rawCaDie}→${caRoll})：深水炸彈壓制，強制返航！`);
     } else if (caRes === 'damaged_rtb') {
       sub.spotted = true;
       applySubDamage(s, sub, '深水炸彈反潛攻擊');
-      c.lastRoundLog.push(`⚠️ 日軍反潛反擊 (差值 ${diff}，d10=${caRoll})：潛艇受損並強制返航！`);
+      caDetail = `深水炸彈近距離爆炸！潛艇船體受損並強制返航！`;
+      c.lastRoundLog.push(`⚠️ 日軍反潛反擊 (差值 ${diff}，d10=${rawCaDie}→${caRoll})：潛艇受損並強制返航！`);
     } else if (caRes === 'sunk') {
       sub.status = 'sunk';
       s.subsLost += 1;
-      c.lastRoundLog.push(`💀 日軍反潛反擊 (差值 ${diff}，d10=${caRoll})：潛艇遭擊沉！`);
+      caDetail = `深水炸彈直接命中耐壓殼！${sub.name} 沉沒！`;
+      c.lastRoundLog.push(`💀 日軍反潛反擊 (差值 ${diff}，d10=${rawCaDie}→${caRoll})：潛艇遭擊沉！`);
       addLog(s, 'danger', `💀 ${sub.name} 在反潛反擊中遭擊沉！`);
     }
+    c.roundEvents.push({
+      id: evId++,
+      kind: 'counterattack',
+      title: `💣 日軍反潛反擊 (差值 ${diff})`,
+      rawDie: rawCaDie,
+      modifier: caDrm,
+      finalValue: caRoll,
+      outcome: caOutcomeMap[caRes] ?? 'safe',
+      detail: caDetail,
+    });
   } else {
     c.lastRoundLog.push(`🛡️ 無有效敵軍反潛力量，本輪無反擊。`);
   }
@@ -1137,6 +1238,7 @@ export function combatReattack(prevState: GameState, newCol: number): GameState 
     }
   }
   c.step = 'choose_posture';
+  c.roundEvents = [];
   c.lastRoundLog = [`🔄 開始第 ${c.round} 輪再次攻擊 (Re-Attack，所有 TDC 自動獲得 -1 優勢)！請選擇攻擊姿態。`];
   return s;
 }

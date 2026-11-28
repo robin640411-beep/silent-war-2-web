@@ -95,44 +95,48 @@ interface SubTemplate {
 
 const SUB_TEMPLATES: SubTemplate[] = [
   // Pearl Harbor Dec 1941
-  { key: 'Tambor', name: 'USS Tambor', subClass: 'Tambor', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startLoc: 'hawaiian_islands', startStatus: 'patrol' },
-  { key: 'Tautog', name: 'USS Tautog', subClass: 'Tambor', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Thresher', name: 'USS Thresher', subClass: 'Tambor', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Triton', name: 'USS Triton', subClass: 'Tambor', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startLoc: 'marshall_islands', startStatus: 'patrol' },
-  { key: 'Trout', name: 'USS Trout', subClass: 'Tambor', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Tuna', name: 'USS Tuna', subClass: 'Tambor', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Gudgeon', name: 'USS Gudgeon', subClass: 'Tambor', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Plunger', name: 'USS Plunger', subClass: 'Porpoise', entryMonth: 12, entryYear: 1941, speed: 2, range: 3, readiness: 5, attack: 4, defense: 2, tactical: 3, endurance: 'C', crashDive: 4, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Pollack', name: 'USS Pollack', subClass: 'Porpoise', entryMonth: 12, entryYear: 1941, speed: 2, range: 3, readiness: 5, attack: 4, defense: 2, tactical: 3, endurance: 'C', crashDive: 4, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Pompano', name: 'USS Pompano', subClass: 'Porpoise', entryMonth: 12, entryYear: 1941, speed: 2, range: 3, readiness: 5, attack: 4, defense: 2, tactical: 3, endurance: 'C', crashDive: 4, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Dolphin', name: 'USS Dolphin', subClass: 'Dolphin', entryMonth: 12, entryYear: 1941, speed: 2, range: 3, readiness: 4, attack: 4, defense: 2, tactical: 3, endurance: 'C', crashDive: 3, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Narwhal', name: 'USS Narwhal', subClass: 'Narwhal', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 4, attack: 5, defense: 2, tactical: 3, endurance: 'B', crashDive: null, base: 'pearl_harbor', startStatus: 'ready' },
-  { key: 'Nautilus', name: 'USS Nautilus', subClass: 'Narwhal', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 4, attack: 5, defense: 2, tactical: 3, endurance: 'B', crashDive: null, base: 'pearl_harbor', startStatus: 'repair3' },
+  { key: 'Tambor', name: '坦博號', subClass: '河豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startLoc: 'hawaiian_islands', startStatus: 'patrol' },
+  { key: 'Tautog', name: '陶托格號', subClass: '河豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Thresher', name: '長尾鯊號', subClass: '河豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Triton', name: '崔頓號', subClass: '河豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startLoc: 'marshall_islands', startStatus: 'patrol' },
+  { key: 'Trout', name: '鱒魚號', subClass: '河豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Tuna', name: '鮪魚號', subClass: '河豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Gudgeon', name: '鮈魚號', subClass: '河豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 6, attack: 6, defense: 3, tactical: 4, endurance: 'B', crashDive: 5, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Plunger', name: '潛水者號', subClass: '鼠海豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 3, readiness: 5, attack: 4, defense: 2, tactical: 3, endurance: 'C', crashDive: 4, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Pollack', name: '波拉克號', subClass: '鼠海豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 3, readiness: 5, attack: 4, defense: 2, tactical: 3, endurance: 'C', crashDive: 4, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Pompano', name: '鯧鰺號', subClass: '鼠海豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 3, readiness: 5, attack: 4, defense: 2, tactical: 3, endurance: 'C', crashDive: 4, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Dolphin', name: '海豚號', subClass: '海豚', entryMonth: 12, entryYear: 1941, speed: 2, range: 3, readiness: 4, attack: 4, defense: 2, tactical: 3, endurance: 'C', crashDive: 3, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Narwhal', name: '獨角鯨號', subClass: '獨角鯨', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 4, attack: 5, defense: 2, tactical: 3, endurance: 'B', crashDive: null, base: 'pearl_harbor', startStatus: 'ready' },
+  { key: 'Nautilus', name: '鸚鵡螺號', subClass: '獨角鯨', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 4, attack: 5, defense: 2, tactical: 3, endurance: 'B', crashDive: null, base: 'pearl_harbor', startStatus: 'repair3' },
 
   // Manila Dec 1941 (only in Red Sun Rising & Full Campaign)
-  { key: 'Seawolf', name: 'USS Seawolf', subClass: 'Sargo', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
-  { key: 'Swordfish', name: 'USS Swordfish', subClass: 'Sargo', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startLoc: 'south_china_sea_1', startStatus: 'patrol' },
-  { key: 'Salmon', name: 'USS Salmon', subClass: 'Salmon', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
-  { key: 'Sargo', name: 'USS Sargo', subClass: 'Sargo', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
-  { key: 'Sculpin', name: 'USS Sculpin', subClass: 'Sargo', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
-  { key: 'Spearfish', name: 'USS Spearfish', subClass: 'Sargo', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
-  { key: 'S38', name: 'USS S-38', subClass: 'S-Boat', entryMonth: 12, entryYear: 1941, speed: 1, range: 2, readiness: 4, attack: 3, defense: 2, tactical: 2, endurance: 'D', crashDive: 3, base: 'manila', startStatus: 'ready' },
-  { key: 'S39', name: 'USS S-39', subClass: 'S-Boat', entryMonth: 12, entryYear: 1941, speed: 1, range: 2, readiness: 4, attack: 3, defense: 2, tactical: 2, endurance: 'D', crashDive: 3, base: 'manila', startStatus: 'ready' },
+  { key: 'Seawolf', name: '海狼號', subClass: '薩戈', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
+  { key: 'Swordfish', name: '劍魚號', subClass: '薩戈', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startLoc: 'south_china_sea_1', startStatus: 'patrol' },
+  { key: 'Salmon', name: '鮭魚號', subClass: '鮭魚', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
+  { key: 'Sargo', name: '薩戈號', subClass: '薩戈', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
+  { key: 'Sculpin', name: '杜父魚號', subClass: '薩戈', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
+  { key: 'Spearfish', name: '旗魚號', subClass: '薩戈', entryMonth: 12, entryYear: 1941, speed: 2, range: 4, readiness: 5, attack: 5, defense: 3, tactical: 3, endurance: 'B', crashDive: 4, base: 'manila', startStatus: 'ready' },
+  { key: 'S38', name: 'S-38 號', subClass: 'S型', entryMonth: 12, entryYear: 1941, speed: 1, range: 2, readiness: 4, attack: 3, defense: 2, tactical: 2, endurance: 'D', crashDive: 3, base: 'manila', startStatus: 'ready' },
+  { key: 'S39', name: 'S-39 號', subClass: 'S型', entryMonth: 12, entryYear: 1941, speed: 1, range: 2, readiness: 4, attack: 3, defense: 2, tactical: 2, endurance: 'D', crashDive: 3, base: 'manila', startStatus: 'ready' },
 
   // 1942 Reinforcements
-  { key: 'Gato', name: 'USS Gato', subClass: 'Gato', entryMonth: 2, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
-  { key: 'Greenling', name: 'USS Greenling', subClass: 'Gato', entryMonth: 3, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
-  { key: 'Silversides', name: 'USS Silversides', subClass: 'Gato', entryMonth: 4, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
-  { key: 'Trigger', name: 'USS Trigger', subClass: 'Gato', entryMonth: 5, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
-  { key: 'Wahoo', name: 'USS Wahoo', subClass: 'Gato', entryMonth: 7, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
-  { key: 'Barb', name: 'USS Barb', subClass: 'Gato', entryMonth: 9, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
+  { key: 'Gato', name: '貓鯊號', subClass: '貓鯊', entryMonth: 2, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
+  { key: 'Greenling', name: '六線魚號', subClass: '貓鯊', entryMonth: 3, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
+  { key: 'Silversides', name: '銀漢魚號', subClass: '貓鯊', entryMonth: 4, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
+  { key: 'Trigger', name: '扳機魚號', subClass: '貓鯊', entryMonth: 5, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
+  { key: 'Wahoo', name: '鰆魚號', subClass: '貓鯊', entryMonth: 7, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
+  { key: 'Barb', name: '魮魚號', subClass: '貓鯊', entryMonth: 9, entryYear: 1942, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
 
   // 1943–1944 Reinforcements
-  { key: 'Harder', name: 'USS Harder', subClass: 'Gato', entryMonth: 2, entryYear: 1943, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
-  { key: 'Flasher', name: 'USS Flasher', subClass: 'Gato', entryMonth: 9, entryYear: 1943, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
-  { key: 'Tang', name: 'USS Tang', subClass: 'Balao', entryMonth: 1, entryYear: 1944, speed: 2, range: 5, readiness: 7, attack: 7, defense: 5, tactical: 5, endurance: 'A', crashDive: 7, base: 'pearl_harbor' },
-  { key: 'Archerfish', name: 'USS Archerfish', subClass: 'Balao', entryMonth: 4, entryYear: 1944, speed: 2, range: 5, readiness: 7, attack: 7, defense: 5, tactical: 5, endurance: 'A', crashDive: 7, base: 'pearl_harbor' },
+  { key: 'Harder', name: '石首魚號', subClass: '貓鯊', entryMonth: 2, entryYear: 1943, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
+  { key: 'Flasher', name: '松鯛號', subClass: '貓鯊', entryMonth: 9, entryYear: 1943, speed: 2, range: 5, readiness: 7, attack: 7, defense: 4, tactical: 4, endurance: 'A', crashDive: 6, base: 'pearl_harbor' },
+  { key: 'Tang', name: '唐號', subClass: '巴勞鱵', entryMonth: 1, entryYear: 1944, speed: 2, range: 5, readiness: 7, attack: 7, defense: 5, tactical: 5, endurance: 'A', crashDive: 7, base: 'pearl_harbor' },
+  { key: 'Archerfish', name: '射水魚號', subClass: '巴勞鱵', entryMonth: 4, entryYear: 1944, speed: 2, range: 5, readiness: 7, attack: 7, defense: 5, tactical: 5, endurance: 'A', crashDive: 7, base: 'pearl_harbor' },
 ];
+
+export const SUB_ZH_MAP: Record<string, { name: string; subClass: string }> = Object.fromEntries(
+  SUB_TEMPLATES.map((t) => [`sub_${t.key.toLowerCase()}`, { name: t.name, subClass: t.subClass }])
+);
 
 export function buildInitialSubs(scenario: ScenarioConfig): Submarine[] {
   const subs: Submarine[] = [];
@@ -267,13 +271,13 @@ export function buildWarMixCups(
 
   // 4. Carriers
   const cvDefs = [
-    { id: 'akagi', name: 'CV 赤城 Akagi', t: 36, def: 4, asw: 0, wps: [1, 2], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front.png', named: true },
-    { id: 'shokaku', name: 'CV 翔鶴 Shokaku', t: 26, def: 4, asw: 0, wps: [1, 2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front_2.png', named: true },
-    { id: 'hiryu', name: 'CV 飛龍 Hiryu', t: 17, def: 4, asw: 0, wps: [1, 2], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front_3.png', named: true },
-    { id: 'taiho', name: 'CV 大鳳 Taiho', t: 29, def: 5, asw: 0, wps: [3, 4], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front_4.png', named: true },
-    { id: 'shinano', name: 'CV 信濃 Shinano', t: 59, def: 5, asw: 0, wps: [4], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front.png', named: true },
-    { id: 'cv15_1', name: 'CVL 15t 輕航母', t: 15, def: 3, asw: 0, wps: [1, 2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSon_front.png', named: false },
-    { id: 'cv10_1', name: 'CVE 10t 護航航母', t: 10, def: 3, asw: 0, wps: [1, 2, 3, 4], cup: (wp === 1 ? 'D' : 'B') as 'B' | 'D', img: 'assets/counters/ships/cv_RisingSon_front_2.png', named: false },
+    { id: 'akagi', name: '航空母艦 赤城號', t: 36, def: 4, asw: 0, wps: [1, 2], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front.png', named: true },
+    { id: 'shokaku', name: '航空母艦 翔鶴號', t: 26, def: 4, asw: 0, wps: [1, 2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front_2.png', named: true },
+    { id: 'hiryu', name: '航空母艦 飛龍號', t: 17, def: 4, asw: 0, wps: [1, 2], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front_3.png', named: true },
+    { id: 'taiho', name: '航空母艦 大鳳號', t: 29, def: 5, asw: 0, wps: [3, 4], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front_4.png', named: true },
+    { id: 'shinano', name: '航空母艦 信濃號', t: 59, def: 5, asw: 0, wps: [4], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSun_front.png', named: true },
+    { id: 'cv15_1', name: '輕型航空母艦 (15t)', t: 15, def: 3, asw: 0, wps: [1, 2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/cv_RisingSon_front.png', named: false },
+    { id: 'cv10_1', name: '護航航空母艦 (10t)', t: 10, def: 3, asw: 0, wps: [1, 2, 3, 4], cup: (wp === 1 ? 'D' : 'B') as 'B' | 'D', img: 'assets/counters/ships/cv_RisingSon_front_2.png', named: false },
   ];
   for (const cv of cvDefs) {
     if (cv.wps.includes(wp) && (!cv.named || !isSunk(cv.id))) {
@@ -286,11 +290,11 @@ export function buildWarMixCups(
 
   // 5. Battleships
   const bbDefs = [
-    { id: 'yamato', name: 'BB 大和 Yamato', t: 64, def: 6, asw: 0, wps: [2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/bb_RisingSun_front.png', named: true },
-    { id: 'musashi', name: 'BB 武藏 Musashi', t: 64, def: 6, asw: 0, wps: [2, 3], cup: 'D' as const, img: 'assets/counters/ships/bb_RisingSun_front_2.png', named: true },
-    { id: 'bb40', name: 'BB 40t 長門級', t: 40, def: 5, asw: 0, wps: [1, 2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/bb_RisingSun_front_3.png', named: false },
-    { id: 'bb32_1', name: 'BB 32t 金剛級', t: 32, def: 4, asw: 0, wps: [1, 2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/bb_RisingSun_front_4.png', named: false },
-    { id: 'bb32_2', name: 'BB 32t 金剛級', t: 32, def: 4, asw: 0, wps: [2, 3, 4], cup: 'C' as const, img: 'assets/counters/ships/bb_RisingSon_front.png', named: false },
+    { id: 'yamato', name: '戰艦 大和號', t: 64, def: 6, asw: 0, wps: [2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/bb_RisingSun_front.png', named: true },
+    { id: 'musashi', name: '戰艦 武藏號', t: 64, def: 6, asw: 0, wps: [2, 3], cup: 'D' as const, img: 'assets/counters/ships/bb_RisingSun_front_2.png', named: true },
+    { id: 'bb40', name: '長門級戰艦 (40t)', t: 40, def: 5, asw: 0, wps: [1, 2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/bb_RisingSun_front_3.png', named: false },
+    { id: 'bb32_1', name: '金剛級戰艦 (32t)', t: 32, def: 4, asw: 0, wps: [1, 2, 3, 4], cup: 'D' as const, img: 'assets/counters/ships/bb_RisingSun_front_4.png', named: false },
+    { id: 'bb32_2', name: '金剛級戰艦 (32t)', t: 32, def: 4, asw: 0, wps: [2, 3, 4], cup: 'C' as const, img: 'assets/counters/ships/bb_RisingSon_front.png', named: false },
   ];
   for (const bb of bbDefs) {
     if (bb.wps.includes(wp) && (!bb.named || !isSunk(bb.id))) {

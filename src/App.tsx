@@ -15,7 +15,7 @@ import {
   getReachableOpAreas,
   startSearchAndContact,
 } from './engine/gameEngine';
-import { SCENARIOS } from './engine/roster';
+import { SCENARIOS, SUB_ZH_MAP } from './engine/roster';
 import { MONTH_NAMES_ZH } from './engine/tables';
 import { GameState } from './engine/types';
 import { CombatModal } from './components/CombatModal';
@@ -30,7 +30,14 @@ export default function App() {
   const [state, setState] = useState<GameState | null>(() => {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
-      return raw ? (JSON.parse(raw) as GameState) : null;
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as GameState;
+      // Migrate existing saved submarine names to Chinese translations
+      parsed.subs = parsed.subs.map((sub) => {
+        const zh = SUB_ZH_MAP[sub.id];
+        return zh ? { ...sub, name: zh.name, subClass: zh.subClass } : sub;
+      });
+      return parsed;
     } catch {
       return null;
     }
